@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-19T21:56:48.372Z",
+  "generatedAt": "2026-11-19T22:04:10.518Z",
   "collections": [
     {
       "name": "users",
@@ -29,19 +29,153 @@
           "type": "autodate",
           "required": false,
           "system": false,
-          "autodateTriggers": ["onCreate"]
+          "autodateTriggers": [
+            "onCreate"
+          ]
         },
         {
           "name": "updated",
           "type": "autodate",
           "required": false,
           "system": false,
-          "autodateTriggers": ["onCreate", "onUpdate"]
+          "autodateTriggers": [
+            "onCreate",
+            "onUpdate"
+          ]
         }
       ],
       "indexes": [
         "CREATE UNIQUE INDEX `idx_tokenKey__pb_users_auth_` ON `users` (`tokenKey`)",
         "CREATE UNIQUE INDEX `idx_email__pb_users_auth_` ON `users` (`email`) WHERE `email` != ''"
+      ]
+    },
+    {
+      "name": "admins",
+      "type": "auth",
+      "apiRules": {
+        "list": "id = @request.auth.id",
+        "view": "id = @request.auth.id",
+        "create": null,
+        "update": "id = @request.auth.id",
+        "delete": null
+      },
+      "fields": [
+        {
+          "name": "nome",
+          "type": "text",
+          "required": false,
+          "system": false
+        }
+      ],
+      "indexes": [
+        "CREATE UNIQUE INDEX `idx_tokenKey_pbc_3841632486` ON `admins` (`tokenKey`)",
+        "CREATE UNIQUE INDEX `idx_email_pbc_3841632486` ON `admins` (`email`) WHERE `email` != ''"
+      ]
+    },
+    {
+      "name": "pacotes",
+      "type": "base",
+      "apiRules": {
+        "list": "status = 'publicado' || status = 'retirado' || @request.auth.collectionName = 'admins'",
+        "view": "status = 'publicado' || status = 'retirado' || @request.auth.collectionName = 'admins'",
+        "create": "@request.auth.collectionName = 'admins'",
+        "update": "@request.auth.collectionName = 'admins' && @request.body.arquivo:changed = false && @request.body.sha256:changed = false",
+        "delete": null
+      },
+      "fields": [
+        {
+          "name": "pacote_id",
+          "type": "text",
+          "required": true,
+          "system": false
+        },
+        {
+          "name": "versao_base",
+          "type": "text",
+          "required": true,
+          "system": false
+        },
+        {
+          "name": "sistema_minimo",
+          "type": "text",
+          "required": true,
+          "system": false
+        },
+        {
+          "name": "sha256",
+          "type": "text",
+          "required": true,
+          "system": false
+        },
+        {
+          "name": "manifest",
+          "type": "json",
+          "required": true,
+          "system": false
+        },
+        {
+          "name": "arquivo",
+          "type": "file",
+          "required": true,
+          "system": false
+        },
+        {
+          "name": "notas_mudanca",
+          "type": "json",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "teste_diferencial",
+          "type": "json",
+          "required": true,
+          "system": false
+        },
+        {
+          "name": "status",
+          "type": "select",
+          "required": true,
+          "system": false,
+          "selectValues": [
+            "publicado",
+            "retirado"
+          ]
+        },
+        {
+          "name": "motivo_retirada",
+          "type": "text",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "publicado_em",
+          "type": "date",
+          "required": true,
+          "system": false
+        },
+        {
+          "name": "created",
+          "type": "autodate",
+          "required": false,
+          "system": false,
+          "autodateTriggers": [
+            "onCreate"
+          ]
+        },
+        {
+          "name": "updated",
+          "type": "autodate",
+          "required": false,
+          "system": false,
+          "autodateTriggers": [
+            "onCreate",
+            "onUpdate"
+          ]
+        }
+      ],
+      "indexes": [
+        "CREATE UNIQUE INDEX idx_pacotes_pacote_id ON pacotes (pacote_id)",
+        "CREATE INDEX idx_pacotes_status_publicado ON pacotes (status, publicado_em DESC)"
       ]
     }
   ]

@@ -32,6 +32,9 @@
     "README.md"
   ],
   "deployment": {
-    "lastDevBuildRef": "a2e1348"
+    "lastDevBuildRef": "d5b48ee",
+    "lastProdBuildRef": "d5b48ee",
+    "publishedAt": "2026-12-04T10:20:07.845Z",
+    "lastPublishedRef": "d5b48ee"
   }
 }
